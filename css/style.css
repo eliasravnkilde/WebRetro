@@ -1,0 +1,33 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#desktop {
+    flex: 1;
+    background-color: #008080;
+    padding: 16px;
+    color: white;
+}
+
+#taskbar {
+    height: 36px;
+    background-color: #c0c0c0;
+    border-top: 2px solid white;
+    display: flex;
+    allign-items: center;
+    padding: 4px;
+}
+
+#start-button {
+    background-color: #c0c0c0;
+    padding: 4px 12px;
+    font-weight: bold;
+}
