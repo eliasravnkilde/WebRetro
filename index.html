@@ -6,6 +6,9 @@
 
     <title>Web Retro</title>
 
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/icons/webretro.svg">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/apps/notepad.js" defer></script>
     <script src="js/apps/calculator.js" defer></script>
@@ -61,22 +64,22 @@
 
         <div class="desktop-icons">
             <button class="desktop-icon" data-app="notepad">
-                <span class="icon-image">📝</span>
+                <img class="icon-image" src="assets/icons/notepad.svg" alt="" draggable="false">
                 <span class="icon-label">Notepad</span>
             </button>
 
             <button class="desktop-icon" data-app="calculator">
-                <span class="icon-image">�</span>
+                <img class="icon-image" src="assets/icons/calculator.svg" alt="" draggable="false">
                 <span class="icon-label">Calculator</span>
             </button>
 
             <button class="desktop-icon" data-app="paint">
-                <span class="icon-image">🎨</span>
+                <img class="icon-image" src="assets/icons/paint.svg" alt="" draggable="false">
                 <span class="icon-label">Paint</span>
             </button>
 
             <button class="desktop-icon" data-app="settings">
-                <span class="icon-image">⚙️</span>
+                <img class="icon-image" src="assets/icons/settings.svg" alt="" draggable="false">
                 <span class="icon-label">Settings</span>
             </button>
         </div>
@@ -92,36 +95,38 @@
         <div class="start-menu-items">
             
             <button class="start-menu-item" data-app="notepad" data-title="Notepad">
-                <span class="icon-image">📝</span>
+                <img class="icon-image" src="assets/icons/notepad.svg" alt="" draggable="false">
                 <span class="icon-label">Notepad</span>
             </button>
 
             <button class="start-menu-item" data-app="calculator" data-title="Calculator">
-                <span class="icon-image">🔢</span>
+                <img class="icon-image" src="assets/icons/calculator.svg" alt="" draggable="false">
                 <span class="icon-label">Calculator</span>
             </button>
 
             <button class="start-menu-item" data-app="paint" data-title="Paint">
-                <span class="icon-image">🎨</span>
+                <img class="icon-image" src="assets/icons/paint.svg" alt="" draggable="false">
                 <span class="icon-label">Paint</span>
             </button>
 
             <button class="start-menu-item" data-app="settings" data-title="Settings">
-                <span class="icon-image">⚙️</span>
+                <img class="icon-image" src="assets/icons/settings.svg" alt="" draggable="false">
                 <span class="icon-label">Settings</span>
             </button>
 
             <hr>
 
             <button class="start-menu-item" id="shutdown-button">
-                <span class="icon-image">⏻</span>
                 <span class="icon-label">Shut down</span>
             </button>
         </div>
     </nav>
     
     <footer id="taskbar">
-        <button id="start-button" aria-expanded="false" aria-controls="start-menu">Start</button>
+        <button id="start-button" aria-expanded="false" aria-controls="start-menu">
+            <img src="assets/icons/start.svg" alt="" draggable="false">
+            <span>Start</span>
+        </button>
 
         <div id="taskbar-apps"></div>
 

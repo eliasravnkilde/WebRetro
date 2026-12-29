@@ -16,6 +16,14 @@ desktop.addEventListener('click', (event) => {
     }
 });
 
+function launchDesktopIcon(icon) {
+    const appId = icon.dataset.app;
+    const title = icon.querySelector(".icon-label").textContent;
+
+    createWindow(appId, title);
+    console.log(`Opening ${appId}...`);
+}
+
 desktopIcons.forEach(icon => {
     icon.addEventListener('click', () => {
         desktopIcons.forEach(otherIcon => {
@@ -24,9 +32,14 @@ desktopIcons.forEach(icon => {
         icon.classList.add('selected');
     });
 
+    icon.addEventListener("pointerup", (event) => {
+        if (event.pointerType === "touch") {
+            launchDesktopIcon(icon);
+        }
+    });
+
     icon.addEventListener("dblclick", () => {
-        createWindow(icon.dataset.app, icon.querySelector('.icon-label').textContent);
-        console.log(`Opening ${icon.dataset.app}...`);
+        launchDesktopIcon(icon);
     });
 });
 

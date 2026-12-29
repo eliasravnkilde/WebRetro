@@ -1,5 +1,11 @@
 let highestZIndex = 0;
 const openWindows = new Map();
+const APP_ICONS = {
+    notepad: "assets/icons/notepad.svg",
+    calculator: "assets/icons/calculator.svg",
+    paint: "assets/icons/paint.svg",
+    settings: "assets/icons/settings.svg"
+};
 
 function createWindow(appId, title) {
     if (openWindows.has(appId)) {
@@ -19,7 +25,10 @@ function createWindow(appId, title) {
 
     appWindow.innerHTML = `
         <div class="title-bar">
-            <span class="window-title"></span>
+            <div class="window-title-group">
+                <img class="window-icon" alt="" draggable="false">
+                <span class="window-title"></span>
+            </div>
 
             <div class="window-controls">
                 <button class="minimize-btn">-</button>
@@ -33,9 +42,33 @@ function createWindow(appId, title) {
         </div>
     `;
 
+    const windowIcon = appWindow.querySelector(".window-icon");
+    const iconPath = APP_ICONS[appId];
+
+    if (iconPath) {
+        windowIcon.src = iconPath;
+    } else {
+        windowIcon.hidden = true;
+    }
+
     appWindow.querySelector('.window-title').textContent = title;
 
-    document.getElementById('desktop').appendChild(appWindow);
+    const desktop = document.getElementById("desktop");
+    desktop.appendChild(appWindow);
+
+    const initialWidth = Math.min(400, desktop.clientWidth);
+    const initialHeight = Math.min(280, desktop.clientHeight);
+
+    appWindow.style.width = `${initialWidth}px`;
+    appWindow.style.height = `${initialHeight}px`;
+    appWindow.style.left = `${Math.max(
+        0,
+        Math.min(120, desktop.clientWidth - appWindow.offsetWidth)
+    )}px`;
+    appWindow.style.top = `${Math.max(
+        0,
+        Math.min(50, desktop.clientHeight - appWindow.offsetHeight)
+    )}px`;
 
     appWindow.addEventListener('pointerdown', () => {
         focusWindow(appWindow);
@@ -45,19 +78,32 @@ function createWindow(appId, title) {
 
         appWindow.querySelector(".close-btn")
         .addEventListener("click", () => {
+            const wasActive = appWindow.classList.contains("active");
+
             appWindow.remove();
             taskbarButton.remove();
             openWindows.delete(appId);
+
+            if (wasActive) {
+                focusTopWindow();
+            }
         });
 
         appWindow.querySelector(".minimize-btn")
         .addEventListener("click", () => {
+            const wasActive = appWindow.classList.contains("active");
+
             appWindow.style.display = "none";
+
+            if (wasActive) {
+                focusTopWindow();
+            }
         });
 
     makeDraggable(appWindow);
     makeMaximizable(appWindow);
     openWindows.set(appId, appWindow);
+    focusWindow(appWindow);
 
     const content = appWindow.querySelector(".window-content")
 
@@ -75,6 +121,44 @@ function focusWindow(appWindow) {
 
     highestZIndex++;
     appWindow.style.zIndex = highestZIndex;
+
+    document.querySelectorAll(".taskbar-app")
+        .forEach((button) => {
+            button.classList.toggle(
+                "active",
+                button.dataset.app === appWindow.dataset.app
+            );
+        });
+}
+
+function focusTopWindow() {
+    let topWindow = null;
+
+    openWindows.forEach((appWindow) => {
+        if (
+            appWindow.style.display !== "none" &&
+            (!topWindow ||
+                Number(appWindow.style.zIndex) >
+                Number(topWindow.style.zIndex))
+        ) {
+            topWindow = appWindow;
+        }
+    });
+
+    if (topWindow) {
+        focusWindow(topWindow);
+        return;
+    }
+
+    document.querySelectorAll(".app-window")
+        .forEach((appWindow) => {
+            appWindow.classList.remove("active");
+        });
+
+    document.querySelectorAll(".taskbar-app")
+        .forEach((button) => {
+            button.classList.remove("active");
+        });
 }
 
 
@@ -129,6 +213,7 @@ function makeDraggable(appWindow) {
         const button = document.createElement("button");
 
         button.className = "taskbar-app";
+        button.dataset.app = appWindow.dataset.app;
         button.textContent = title;
 
         button.addEventListener("click", () => {
@@ -139,6 +224,7 @@ function makeDraggable(appWindow) {
                 Number(appWindow.style.zIndex) === highestZIndex
             ) {
                 appWindow.style.display = "none";
+                focusTopWindow();
             } else {
                 focusWindow(appWindow);
             }

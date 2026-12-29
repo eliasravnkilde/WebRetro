@@ -2,24 +2,97 @@
     box-sizing: border-box;
 }
 
+
 :root {
     --accent-color: #000080;
     --desktop-icon-size: 32px;
+
+    --retro-surface: #c0c0c0;
+    --retro-highlight: #ffffff;
+    --retro-light: #dfdfdf;
+    --retro-shadow: #808080;
+    --retro-dark: #404040;
+    --retro-text: #000000;
+
+    --retro-raised:
+        var(--retro-highlight)
+        var(--retro-dark)
+        var(--retro-dark)
+        var(--retro-highlight);
+
+    --retro-sunken:
+        var(--retro-shadow)
+        var(--retro-highlight)
+        var(--retro-highlight)
+        var(--retro-shadow);
+
+    --retro-pressed:
+        var(--retro-dark)
+        var(--retro-highlight)
+        var(--retro-highlight)
+        var(--retro-dark);
+
+    --retro-font:
+        Tahoma, "MS Sans Serif", Arial, sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--retro-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--retro-surface);
+    border: 2px solid;
+    border-color: var(--retro-raised);
+}
+
+::-webkit-scrollbar-corner {
+    background-color: var(--retro-surface);
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: var(--retro-font);
+    font-size: 13px;
     height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button,
+select,
+input {
+    border-radius: 0;
+}
+
+button:focus-visible {
+    outline: 1px dotted var(--retro-text);
+    outline-offset: -4px;
+}
+
+.notepad-editor,
+.calculator-display,
+#bios-screen {
+    font-family: "Courier New", monospace;
 }
 
 #desktop {
     flex: 1;
     background-color: #008080;
     padding: 16px;
-    color: white;
+    color: var(--retro-highlight);
     display: flex;
     padding: 4px;
     display: flex;
@@ -46,7 +119,7 @@ body {
     padding: 6px;
     background: transparent;
     border: 1px solid transparent;
-    color: white;
+    color: var(--retro-highlight);
     cursor: pointer;
 
     display: flex;
@@ -57,15 +130,18 @@ body {
 }
 
 .icon-image {
-    font-size: 32px;
-}
-
-.desktop-icon .icon-image {
-    font-size: var(--desktop-icon-size);
+    display: block;
+    width: var(--desktop-icon-size, 32px);
+    height: var(--desktop-icon-size, 32px);
+    flex-shrink: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
 }
 
 .icon-label {
     font-size: 12px;
+    text-shadow: 1px 1px 1px var(--retro-text);
 }
 
 .desktop-icon:hover {
@@ -73,30 +149,55 @@ body {
 }
 
 .desktop-icon.selected {
-    background-color: #000080;
-    border: 1px dotted white;
+    background-color: var(--accent-color);
+    border: 1px dotted var(--retro-highlight);
 }
 
 #taskbar {
     height: 40px;
-    background-color: #c0c0c0;
-    border-top: 2px solid white;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: var(--retro-surface);
+    border-top: 2px solid var(--retro-highlight);
 }
 
 #taskbar-apps {
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
     flex: 1;
     display: flex;
     gap: 4px;
-    
+    min-width: 0;
+    overflow: hidden;
+}
+
+.taskbar-app {
+    min-width: 0;
+    max-width: 160px;
+    flex: 1;
+    padding: 4px 8px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: var(--retro-surface);
+    border: 2px solid;
+    border-color: var(--retro-raised);
+}
+
+.taskbar-app.active {
+    background-color: var(--retro-light);
+    border-color: var(--retro-sunken);
+    font-weight: bold;
 }
 
 #clock {
     padding: 4px 10px;
     border: 2px solid;
-    border-color: #808080 #ffffff #ffffff #808080;
+    border-color: var(--retro-sunken);
     font-size: 12px;
-    color: black;
+    color: var(--retro-text);
     cursor: default;
 }
 
@@ -106,15 +207,30 @@ body {
 
 
 #start-button {
-    background-color: #c0c0c0;
-    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 3px 8px;
+    font-family: var(--retro-font);
+    font-size: 13px;
     font-weight: bold;
+    background-color: var(--retro-surface);
+    border: 2px solid;
+    border-color: var(--retro-raised);
 }
 
-#start-button.pressed {
-    background-color: #c0c0c0;
-    color: black;
-    border-color: #404040 #ffffff #ffffff #404040;
+#start-button img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+#start-button.pressed,
+#start-button:active {
+    border-color: var(--retro-sunken);
 }
 
 .app-window {
@@ -125,10 +241,11 @@ body {
     width: 400px;
     height: 280px;
 
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
 
     border: 2px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
+    border-color: var(--retro-raised);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
 
     display: flex;
     flex-direction: column;
@@ -149,11 +266,28 @@ body {
     min-width: 0;
     min-height: 0;
     resize: none;
+    box-shadow: none;
+}
+
+.window-title-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.window-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
 }
 
 .title-bar {
-    background-color: #c0c0c0;
-    color: black;
+    background-color: var(--retro-surface);
+    color: var(--retro-text);
     padding: 4px;
 
     display: flex;
@@ -168,8 +302,24 @@ body {
 }
 
 .app-window.active .title-bar {
-    background-color: var(--accent-color);
-    color: white;
+    background: linear-gradient(
+        90deg,
+        var(--accent-color),
+        color-mix(
+            in srgb,
+            var(--accent-color),
+            white 30%
+        )
+    );
+    color: var(--retro-highlight);
+}
+
+.app-window:not(.active) .title-bar {
+    background: linear-gradient(
+        90deg,
+        #808080,
+        #b5b5b5
+    );
 }
 
 .window-controls {
@@ -181,40 +331,41 @@ body {
     width: 20px;
     height: 20px;
     padding: 0;
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
 
     border: 2px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
+    border-color: var(--retro-raised);
 
     font-weight: bold;
     cursor: pointer;
 }
 
 .window-controls button:active {
-    border-color: #404040 #ffffff #ffffff #404040;
+    border-color: var(--retro-pressed);
 }
 
 .window-content {
     flex: 1;
     min-height: 0;
     padding: 8px;
-    background-color: white;
-    color: black;
+    background-color: var(--retro-highlight);
+    color: var(--retro-text);
     margin-top: 4px;
     overflow: auto;
 }
 
 #start-menu {
     position: fixed;
-    bottom: 60px;
+    bottom: 40px;
     left: 2px;
 
     width: 220px;
 
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
 
     border: 2px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
+    border-color: var(--retro-raised);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
 
     display: flex;
     padding: 2px;
@@ -227,8 +378,8 @@ body {
 
 .start-sidebar {
     width: 30px;
-    background: linear-gradient(#000040, #000080);
-    color: white;
+    background: linear-gradient(#000040, var(--accent-color));
+    color: var(--retro-highlight);
 
     writing-mode: vertical-rl;
     transform: rotate(180deg);
@@ -245,10 +396,12 @@ body {
 .start-menu-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 
     width: 100%;
-    padding: 10px;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
 
     background:transparent;
     border: none;
@@ -257,20 +410,26 @@ body {
     cursor: pointer;
 }
 
-.start-menu-item span {
-    font-size: 22px;
+.start-menu-item img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.start-menu-item .icon-label {
+    font-size: 13px;
 }
 
 .start-menu-item:hover,
 .start-menu-item:focus-visible {
-    background-color: #000080;
+    background-color: var(--accent-color);
     color: white;
 }
 
 .start-menu-items hr {
     border: none;
-    border-top: 1px solid #808080;
-    border-bottom: 1px solid white;
+    border-top: 1px solid var(--retro-shadow);
+    border-bottom: 1px solid var(--retro-highlight);
     margin: 4px;
 }
 
@@ -278,7 +437,7 @@ body {
     display: flex;
     flex-direction: column;
     padding: 0;
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
     overflow: hidden;
 }
 
@@ -304,8 +463,8 @@ body {
 
 .notepad-menu-trigger:hover,
 .notepad-menu-trigger[aria-expanded="true"] {
-    background-color: #000080;
-    color: white;
+    background-color: var(--accent-color);
+    color: var(--retro-highlight);
 }
 
 .notepad-dropdown {
@@ -314,10 +473,10 @@ body {
     left: 0;
     width: 150px;
     padding: 2px;
-    background: #c0c0c0;
+    background: var(--retro-surface);
     border: 1px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
-    box-shadow: 1px 1px 0 #000;
+    border-color: var(--retro-raised);
+    box-shadow: 1px 1px 0 var(--retro-text);
 }
 
 .notepad-dropdown[hidden] {
@@ -333,21 +492,21 @@ body {
     padding: 4px;
     border: 0;
     background: transparent;
-    color: black;
+    color: var(--retro-text);
     text-align: left;
     cursor: pointer;
 }
 
 .notepad-menu-item:hover,
 .notepad-menu-item:focus-visible {
-    background: #000080;
-    color: white;
+    background: var(--accent-color);
+    color: var(--retro-highlight);
 }
 
 .notepad-dropdown hr {
     border: 0;
-    border-top: 1px solid #808080;
-    border-bottom: 1px solid white;
+    border-top: 1px solid var(--retro-shadow);
+    border-bottom: 1px solid var(--retro-highlight);
     margin: 6px 2px;
 }
 
@@ -360,14 +519,12 @@ body {
     resize: none;
 
     border: 2px solid;
-    border-color: #808080 #ffffff #ffffff #808080;
+    border-color: var(--retro-sunken);
 
-    background-color: white;
-    color: black;
+    background-color: var(--retro-highlight);
+    color: var(--retro-text);
 
-    font-family: "Courier New", monospace;
     font-size: 14px;
-    outline: none;
 }
 
 .notepad-statusbar {
@@ -379,7 +536,7 @@ body {
 
 
 .calculator-app {
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -387,16 +544,15 @@ body {
 }
 
 .calculator-display {
-    background-color: white;
-    color: black;
+    background-color: var(--retro-highlight);
+    color: var(--retro-text);
 
     border: 2px solid;
-    border-color: #808080 #ffffff #ffffff #808080;
+    border-color: var(--retro-sunken);
 
     padding: 10px;
     text-align: right;
 
-    font-family: "Courier New", monospace;
     font-size: 24px;
 
     overflow: hidden;
@@ -410,11 +566,11 @@ body {
 }
 
 .calculator-buttons button {
-    background-color: #c0c0c0;
-    color: #000080;
+    background-color: var(--retro-surface);
+    color: var(--accent-color);
 
     border: 2px solid;
-    border-color: #ffffff #404040 #404040 #ffffff;
+    border-color: var(--retro-raised);
 
     font-size: 16px;
     min-height: 32px;
@@ -422,7 +578,7 @@ body {
 }
 
 .calculator-buttons button:active {
-    border-color: #404040 #ffffff #ffffff #404040;
+    border-color: var(--retro-pressed);
 }
 
 button[data-key="+"],
@@ -436,7 +592,7 @@ button[data-key="*"] {
 .paint-app {
     display: flex;
     flex-direction: column;
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
     padding: 4px;
     gap: 5px;
 }
@@ -466,11 +622,11 @@ button[data-key="*"] {
     flex: 1;
     min-width: 0;
     overflow: auto;
-    background-color: #808080;
+    background-color: var(--retro-shadow);
     padding: 4px;
 
     border: 2px solid;
-    border-color: #404040 white white #404040;
+    border-color: var(--retro-pressed);
 }
 
 .paint-canvas {
@@ -483,16 +639,16 @@ button[data-key="*"] {
 }
 
 .paint-app button {
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
     border: 2px solid;
-    border-color: white #404040 #404040 white;
+    border-color: var(--retro-raised);
     padding: 4px;
     cursor: pointer;
 }
 
 .paint-app button:active,
 .paint-app button.selected {
-    border-color: #404040 white white #404040;
+    border-color: var(--retro-pressed);
 }
 
 .paint-palette {
@@ -511,12 +667,12 @@ button[data-key="*"] {
 .paint-status {
     font-size: 11px;
     padding: 3px;
-    border: 1px solid #808080;
+    border: 1px solid var(--retro-shadow);
 }
 
 .settings-app {
-    background-color: #c0c0c0;
-    color: black;
+    background-color: var(--retro-surface);
+    color: var(--retro-text);
     padding: 10px;
     overflow: auto;
 }
@@ -527,7 +683,7 @@ button[data-key="*"] {
 }
 
 .settings-app fieldset {
-    border: 2px groove #ffffff;
+    border: 2px groove var(--retro-highlight);
     padding: 10px;
     margin: 10px 0;
     min-width: 0;
@@ -543,9 +699,9 @@ button[data-key="*"] {
 }
 
 .settings-app select {
-    background-color: white;
-    color: black;
-    border: 2px inset #c0c0c0;
+    background-color: var(--retro-highlight);
+    color: var(--retro-text);
+    border: 2px inset var(--retro-surface);
     padding: 4px;
 }
 
@@ -555,7 +711,7 @@ button[data-key="*"] {
     max-width: 240px;
     margin: 0 auto;
     background-color: #008080;
-    border: 5px inset #c0c0c0;
+    border: 5px inset var(--retro-surface);
     overflow: hidden;
 }
 
@@ -565,20 +721,20 @@ button[data-key="*"] {
     left: 25%;
     width: 60%;
     height: 65px;
-    background-color: #c0c0c0;
-    border: 2px outset #c0c0c0;
+    background-color: var(--retro-surface);
+    border: 2px outset var(--retro-surface);
     padding: 2px;
 }
 
 .preview-title {
-    background-color: #000080;
-    color: white;
+    background-color: var(--accent-color);
+    color: var(--retro-highlight);
     font-size: 10px;
     padding: 3px;
 }
 
 .preview-content {
-    background-color: white;
+    background-color: var(--retro-highlight);
     height: 36px;
     margin-top: 3px;
 }
@@ -587,8 +743,8 @@ button[data-key="*"] {
     position: absolute;
     bottom: 0;
     width: 100%;
-    background-color: #c0c0c0;
-    border-top: 1px solid white;
+    background-color: var(--retro-surface);
+    border-top: 1px solid var(--retro-highlight);
     font-size: 10px;
     padding: 3px;
 }
@@ -601,15 +757,15 @@ button[data-key="*"] {
 }
 
 .settings-actions button {
-    background-color: #c0c0c0;
+    background-color: var(--retro-surface);
     border: 2px solid;
-    border-color: white #404040 #404040 white;
+    border-color: var(--retro-raised);
     padding: 5px 12px;
     cursor: pointer;
 }
 
 .settings-actions button:active {
-    border-color: #404040 white white #404040;
+    border-color: var(--retro-pressed);
 }
 
 .settings-status {
@@ -623,8 +779,8 @@ button[data-key="*"] {
     inset: 0;
     z-index: 20000;
 
-    background-color: black;
-    color: white;
+    background-color: var(--retro-text);
+    color: var(--retro-highlight);
 }
 
 #boot-screen[hidden],
@@ -636,7 +792,6 @@ button[data-key="*"] {
 
 #bios-screen {
     padding: 24px;
-    font-family: "Courier New", monospace;
     font-size: 14px;
 }
 
@@ -672,6 +827,7 @@ button[data-key="*"] {
 }
 
 .boot-mark {
+    display: block;
     width: clamp(52px, 9vw, 82px);
     height: auto;
     flex-shrink: 0;
@@ -695,7 +851,7 @@ button[data-key="*"] {
     padding: 3px;
     margin-top: 20px;
 
-    border: 2px solid #808080;
+    border: 2px solid var(--retro-shadow);
     overflow: hidden;
 }
 
@@ -740,11 +896,11 @@ button[data-key="*"] {
     width: 340px;
     max-width: 90vw;
 
-    background-color: #c0c0c0;
-    color: black;
+    background-color: var(--retro-surface);
+    color: var(--retro-text);
 
     border: 2px solid;
-    border-color: white #404040 #404040 white;
+    border-color: var(--retro-raised);
 
     padding: 3px;
 }
@@ -754,8 +910,8 @@ button[data-key="*"] {
 }
 
 .shutdown-title {
-    background-color: var(--accent-color, #000080);
-    color: white;
+    background-color: var(--accent-color);
+    color: var(--retro-highlight);
 
     padding: 5px;
     font-size: 13px;
@@ -781,12 +937,55 @@ button[data-key="*"] {
 
 .shutdown-actions button,
 #power-on-button {
-    background-color: #c0c0c0;
-    color: black;
+    background-color: var(--retro-surface);
+    color: var(--retro-text);
 
     border: 2px solid;
-    border-color: white #404040 #404040 white;
+    border-color: var(--retro-raised);
 
     padding: 5px 16px;
     cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #desktop {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .desktop-icon {
+        width: 70px;
+    }
+
+    .icon-label {
+        font-size: 11px;
+    }
+
+    #clock {
+        padding: 4px;
+        font-size: 11px;
+    }
+
+    .taskbar-app {
+        max-width: 100px;
+    }
+
+    #start-menu {
+        max-width: calc(100vw - 4px);
+    }
+
+    .app-window {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .settings-app label {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boot-progress-fill {
+        animation: none;
+    }
 }
