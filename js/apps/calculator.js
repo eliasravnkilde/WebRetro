@@ -1,4 +1,3 @@
-
 function initCalculator(container) {
     container.classList.add("calculator-app");
 
@@ -32,15 +31,10 @@ function initCalculator(container) {
             <button data-key="=">=</button>
         </div>
     `;
-    
 
-    const display = container.querySelector(
-        ".calculator-display"
-    );
+    const display = container.querySelector(".calculator-display");
 
-    const buttons = container.querySelectorAll(
-        ".calculator-buttons button"
-    );
+    const buttons = container.querySelectorAll(".calculator-buttons button");
 
     let currentValue = "0";
     let previousValue = null;
@@ -57,18 +51,18 @@ function initCalculator(container) {
         }
 
         if (waitingForNumber || currentValue === "0") {
-            currentValue= number;
+            currentValue = number;
             waitingForNumber = false;
         } else {
             currentValue += number;
         }
 
-        updateDisplay()
+        updateDisplay();
     }
 
     function clearCalculator() {
         currentValue = "0";
-        previousValue = null
+        previousValue = null;
         operator = null;
         waitingForNumber = false;
 
@@ -142,18 +136,12 @@ function initCalculator(container) {
             return;
         }
 
-        const result = calculate(
-            previousValue,
-            Number(currentValue),
-            operator
-        );
+        const result = calculate(previousValue, Number(currentValue), operator);
 
         if (!Number.isFinite(result)) {
             currentValue = "Error";
         } else {
-            currentValue = String(
-                Number(result.toPrecision(12))
-            );
+            currentValue = String(Number(result.toPrecision(12)));
         }
 
         previousValue = null;
@@ -162,7 +150,6 @@ function initCalculator(container) {
 
         updateDisplay();
     }
-
 
     function selectOperator(nextOperator) {
         if (currentValue === "Error") return;
@@ -197,8 +184,8 @@ function initCalculator(container) {
         updateDisplay();
     }
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Backspace') {
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace") {
             backspace();
         }
     });
@@ -224,10 +211,7 @@ function initCalculator(container) {
             key = ".";
         }
 
-        const validKeys = [
-            "+", "-", "*", "/", ".",
-            "=", "C", "Backspace"
-        ];
+        const validKeys = ["+", "-", "*", "/", ".", "=", "C", "Backspace"];
 
         if (/^[0-9]$/.test(key) || validKeys.includes(key)) {
             event.preventDefault();
@@ -236,7 +220,7 @@ function initCalculator(container) {
         }
     });
 
-    container.focus()
+    container.focus();
 }
 
 function calculate(a, b, operator) {
@@ -256,6 +240,4 @@ function calculate(a, b, operator) {
         default:
             return NaN;
     }
-
-    
 }

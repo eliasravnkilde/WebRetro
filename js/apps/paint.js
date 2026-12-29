@@ -1,4 +1,3 @@
-
 function initPaint(container) {
     container.classList.add("paint-app");
     container.tabIndex = 0;
@@ -61,12 +60,7 @@ function initPaint(container) {
     function saveHistory() {
         history = history.slice(0, historyIndex + 1);
 
-        const snapshot = ctx.getImageData(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
+        const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
         history.push(snapshot);
 
@@ -84,9 +78,7 @@ function initPaint(container) {
 
         historyIndex--;
 
-        ctx.putImageData(
-            history[historyIndex], 0, 0
-        );
+        ctx.putImageData(history[historyIndex], 0, 0);
     }
 
     function redo() {
@@ -94,15 +86,15 @@ function initPaint(container) {
 
         historyIndex++;
 
-        ctx.putImageData(
-            history[historyIndex], 0, 0
-        );
+        ctx.putImageData(history[historyIndex], 0, 0);
     }
 
-    container.querySelector('[data-action="undo"]')
+    container
+        .querySelector('[data-action="undo"]')
         .addEventListener("click", undo);
 
-    container.querySelector('[data-action="redo"]')
+    container
+        .querySelector('[data-action="redo"]')
         .addEventListener("click", redo);
 
     let isDrawing = false;
@@ -114,7 +106,7 @@ function initPaint(container) {
         container.querySelectorAll(selector).forEach((button) => {
             button.classList.toggle(
                 "selected",
-                button.dataset[attribute] === String(value)
+                button.dataset[attribute] === String(value),
             );
         });
     }
@@ -128,19 +120,15 @@ function initPaint(container) {
     updateSelection("[data-tool]", "tool", activeTool);
     updateSelection("[data-size]", "size", brushSize);
 
-
     function getCanvasPosition(event) {
         const rect = canvas.getBoundingClientRect();
 
         return {
-            x: (event.clientX - rect.left)
-                * (canvas.width / rect.width),
+            x: (event.clientX - rect.left) * (canvas.width / rect.width),
 
-            y: (event.clientY - rect.top)
-                * (canvas.height / rect.height)
+            y: (event.clientY - rect.top) * (canvas.height / rect.height),
         };
     }
-
 
     canvas.addEventListener("pointerdown", (event) => {
         if (event.button !== 0 || isDrawing) return;
@@ -151,8 +139,7 @@ function initPaint(container) {
 
         const position = getCanvasPosition(event);
 
-        ctx.strokeStyle =
-            activeTool === "eraser" ? "#ffffff" : brushColor;
+        ctx.strokeStyle = activeTool === "eraser" ? "#ffffff" : brushColor;
 
         ctx.fillStyle = ctx.strokeStyle;
         ctx.lineWidth = brushSize;
@@ -161,20 +148,13 @@ function initPaint(container) {
 
         ctx.beginPath();
 
-        ctx.arc(
-            position.x,
-            position.y,
-            brushSize / 2,
-            0,
-            Math.PI * 2
-        );
+        ctx.arc(position.x, position.y, brushSize / 2, 0, Math.PI * 2);
 
         ctx.fill();
 
         ctx.beginPath();
         ctx.moveTo(position.x, position.y);
     });
-
 
     canvas.addEventListener("pointermove", (event) => {
         if (!isDrawing) return;
@@ -200,13 +180,25 @@ function initPaint(container) {
     canvas.addEventListener("pointercancel", stopDrawing);
     canvas.addEventListener("lostpointercapture", stopDrawing);
 
-
     const colors = [
-        "#000000", "#808080", "#800000", "#808000",
-        "#008000", "#008080", "#000080", "#800080",
-        "#ffffff", "#c0c0c0", "#ff0000", "#ffff00",
-        "#00ff00", "#00ffff", "#0000ff", "#ff00ff",
-        "#ff8000", "#ffb6c1"
+        "#000000",
+        "#808080",
+        "#800000",
+        "#808000",
+        "#008000",
+        "#008080",
+        "#000080",
+        "#800080",
+        "#ffffff",
+        "#c0c0c0",
+        "#ff0000",
+        "#ffff00",
+        "#00ff00",
+        "#00ffff",
+        "#0000ff",
+        "#ff00ff",
+        "#ff8000",
+        "#ffb6c1",
     ];
 
     colors.forEach((color) => {
@@ -228,43 +220,35 @@ function initPaint(container) {
         palette.appendChild(button);
     });
 
-    container.querySelectorAll("[data-size]")
-        .forEach((button) => {
-            button.addEventListener("click", () => {
-                brushSize = Number(button.dataset.size);
-                updateSelection("[data-size]", "size", brushSize);
+    container.querySelectorAll("[data-size]").forEach((button) => {
+        button.addEventListener("click", () => {
+            brushSize = Number(button.dataset.size);
+            updateSelection("[data-size]", "size", brushSize);
 
-                status.textContent =
-                    "Brush size: " + brushSize + "px";
-            });
+            status.textContent = "Brush size: " + brushSize + "px";
         });
+    });
 
-    container.querySelectorAll("[data-tool]")
-        .forEach((button) => {
-            button.addEventListener("click", () => {
-                selectTool(button.dataset.tool);
-            });
+    container.querySelectorAll("[data-tool]").forEach((button) => {
+        button.addEventListener("click", () => {
+            selectTool(button.dataset.tool);
         });
-
+    });
 
     function clearCanvas() {
         if (!confirm("Clear the entire canvas?")) return;
 
         ctx.fillStyle = "#ffffff";
 
-        ctx.fillRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         saveHistory();
 
         status.textContent = "Canvas cleared";
     }
 
-    container.querySelector('[data-action="clear"]')
+    container
+        .querySelector('[data-action="clear"]')
         .addEventListener("click", clearCanvas);
 
     function saveImage() {
@@ -295,7 +279,8 @@ function initPaint(container) {
         }, "image/png");
     }
 
-    container.querySelector('[data-action="save"]')
+    container
+        .querySelector('[data-action="save"]')
         .addEventListener("click", saveImage);
 
     container.addEventListener("keydown", (event) => {

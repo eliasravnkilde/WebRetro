@@ -4,14 +4,6 @@ function sleep(milliseconds) {
     });
 }
 
-async function example() {
-    console.log("Starting");
-
-    await sleep(1000);
-
-    console.log("One second later");
-}
-
 let isBooting = false;
 
 async function bootSystem() {
@@ -19,31 +11,31 @@ async function bootSystem() {
 
     isBooting = true;
 
-    const bootScreen =
-        document.getElementById("boot-screen");
+    const bootScreen = document.getElementById("boot-screen");
 
-    const bios =
-        document.getElementById("bios-screen");
+    const bios = document.getElementById("bios-screen");
 
-    const startup =
-        document.getElementById("startup-screen");
+    const startup = document.getElementById("startup-screen");
 
-    const messages =
-        document.getElementById("bios-messages");
+    const messages = document.getElementById("bios-messages");
 
-    const powerOff =
-        document.getElementById("power-off-screen");
+    const powerOff = document.getElementById("power-off-screen");
+
+    const desktop = document.getElementById("desktop");
+
+    const taskbar = document.getElementById("taskbar");
 
     powerOff.hidden = true;
     bootScreen.hidden = false;
+    desktop.inert = true;
+    taskbar.inert = true;
 
     bios.hidden = false;
     startup.hidden = true;
 
     messages.textContent = "";
 
-    const screenResolution =
-        `${window.innerWidth} x ${window.innerHeight}`;
+    const screenResolution = `${window.innerWidth} x ${window.innerHeight}`;
 
     const registeredApplications =
         document.querySelectorAll(".desktop-icon").length;
@@ -55,7 +47,7 @@ async function bootSystem() {
         "Checking local storage ... OK",
         `Registered applications . ${registeredApplications}`,
         "Loading applications .... OK",
-        "Starting desktop environment..."
+        "Starting desktop environment...",
     ];
 
     for (const message of startupMessages) {
@@ -70,19 +62,18 @@ async function bootSystem() {
     await sleep(1500);
 
     bootScreen.hidden = true;
+    desktop.inert = false;
+    taskbar.inert = false;
 
     isBooting = false;
 }
 
 function initializePowerControls() {
-    const dialog =
-        document.getElementById("shutdown-dialog");
+    const dialog = document.getElementById("shutdown-dialog");
 
-    const confirmButton =
-        document.getElementById("shutdown-confirm");
+    const confirmButton = document.getElementById("shutdown-confirm");
 
-    const cancelButton =
-        document.getElementById("shutdown-cancel");
+    const cancelButton = document.getElementById("shutdown-cancel");
 
     cancelButton.addEventListener("click", () => {
         dialog.close();
@@ -90,7 +81,7 @@ function initializePowerControls() {
 
     confirmButton.addEventListener("click", () => {
         const action = dialog.querySelector(
-            'input[name="power-action"]:checked'
+            'input[name="power-action"]:checked',
         ).value;
 
         dialog.close();
@@ -102,22 +93,18 @@ function initializePowerControls() {
         }
     });
 
-    document.getElementById("power-on-button")
-    .addEventListener("click", () => {
+    document.getElementById("power-on-button").addEventListener("click", () => {
         window.location.reload();
     });
 }
 
 function shutdownSystem() {
-    const desktop =
-        document.getElementById("desktop");
+    const desktop = document.getElementById("desktop");
 
-    const taskbar =
-        document.getElementById("taskbar");
+    const taskbar = document.getElementById("taskbar");
 
     desktop.inert = true;
     taskbar.inert = true;
 
-    document.getElementById("power-off-screen")
-        .hidden = false;
+    document.getElementById("power-off-screen").hidden = false;
 }

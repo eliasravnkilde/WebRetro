@@ -4,23 +4,24 @@ const APP_ICONS = {
     notepad: "assets/icons/notepad.svg",
     calculator: "assets/icons/calculator.svg",
     paint: "assets/icons/paint.svg",
-    settings: "assets/icons/settings.svg"
+    settings: "assets/icons/settings.svg",
 };
 
 function createWindow(appId, title) {
     if (openWindows.has(appId)) {
         const existingWindow = openWindows.get(appId);
 
-        existingWindow.style.display = 'flex';
+        existingWindow.style.display = "flex";
+        constrainWindow(existingWindow);
 
         focusWindow(existingWindow);
 
         return existingWindow;
     }
 
-    const appWindow = document.createElement('section');
+    const appWindow = document.createElement("section");
 
-    appWindow.className = 'app-window';
+    appWindow.className = "app-window";
     appWindow.dataset.app = appId;
 
     appWindow.innerHTML = `
@@ -31,9 +32,9 @@ function createWindow(appId, title) {
             </div>
 
             <div class="window-controls">
-                <button class="minimize-btn">-</button>
-                <button class="maximize-btn">[ ]</button>
-                <button class="close-btn">X</button>
+                <button class="minimize-btn" aria-label="Minimize window">-</button>
+                <button class="maximize-btn" aria-label="Maximize window">[ ]</button>
+                <button class="close-btn" aria-label="Close window">X</button>
             </div>
         </div>
 
@@ -51,84 +52,77 @@ function createWindow(appId, title) {
         windowIcon.hidden = true;
     }
 
-    appWindow.querySelector('.window-title').textContent = title;
+    appWindow.querySelector(".window-title").textContent = title;
 
     const desktop = document.getElementById("desktop");
     desktop.appendChild(appWindow);
 
-    const initialWidth = Math.min(400, desktop.clientWidth);
-    const initialHeight = Math.min(280, desktop.clientHeight);
+    const initialWidth = Math.min(
+        appId === "paint" ? 560 : 400,
+        desktop.clientWidth,
+    );
+    const initialHeight = Math.min(
+        appId === "paint" ? 460 : 280,
+        desktop.clientHeight,
+    );
 
     appWindow.style.width = `${initialWidth}px`;
     appWindow.style.height = `${initialHeight}px`;
     appWindow.style.left = `${Math.max(
         0,
-        Math.min(120, desktop.clientWidth - appWindow.offsetWidth)
+        Math.min(120, desktop.clientWidth - appWindow.offsetWidth),
     )}px`;
     appWindow.style.top = `${Math.max(
         0,
-        Math.min(50, desktop.clientHeight - appWindow.offsetHeight)
+        Math.min(50, desktop.clientHeight - appWindow.offsetHeight),
     )}px`;
+    constrainWindow(appWindow);
 
-    appWindow.addEventListener('pointerdown', () => {
+    appWindow.addEventListener("pointerdown", () => {
         focusWindow(appWindow);
     });
 
     const taskbarButton = createTaskbarButton(title, appWindow);
 
-        appWindow.querySelector(".close-btn")
-        .addEventListener("click", () => {
-            const wasActive = appWindow.classList.contains("active");
+    appWindow.querySelector(".close-btn").addEventListener("click", () => {
+        appWindow.remove();
+        taskbarButton.remove();
+        openWindows.delete(appId);
+        focusTopWindow();
+    });
 
-            appWindow.remove();
-            taskbarButton.remove();
-            openWindows.delete(appId);
-
-            if (wasActive) {
-                focusTopWindow();
-            }
-        });
-
-        appWindow.querySelector(".minimize-btn")
-        .addEventListener("click", () => {
-            const wasActive = appWindow.classList.contains("active");
-
-            appWindow.style.display = "none";
-
-            if (wasActive) {
-                focusTopWindow();
-            }
-        });
+    appWindow.querySelector(".minimize-btn").addEventListener("click", () => {
+        minimizeWindow(appWindow);
+    });
 
     makeDraggable(appWindow);
     makeMaximizable(appWindow);
     openWindows.set(appId, appWindow);
     focusWindow(appWindow);
 
-    const content = appWindow.querySelector(".window-content")
+    const content = appWindow.querySelector(".window-content");
 
-    initializeApp(appId, content)
+    initializeApp(appId, content);
 
     return appWindow;
 }
 
 function focusWindow(appWindow) {
-    document.querySelectorAll('.app-window').forEach(window => {
-        window.classList.remove('active');
+    document.querySelectorAll(".app-window").forEach((window) => {
+        window.classList.remove("active");
     });
 
-    appWindow.classList.add('active');
+    appWindow.classList.add("active");
 
     highestZIndex++;
     appWindow.style.zIndex = highestZIndex;
 
-    document.querySelectorAll(".taskbar-app")
-        .forEach((button) => {
-            button.classList.toggle(
-                "active",
-                button.dataset.app === appWindow.dataset.app
-            );
-        });
+    document.querySelectorAll(".taskbar-app").forEach((button) => {
+        button.classList.toggle(
+            "active",
+            button.dataset.app === appWindow.dataset.app,
+        );
+    });
 }
 
 function focusTopWindow() {
@@ -138,8 +132,7 @@ function focusTopWindow() {
         if (
             appWindow.style.display !== "none" &&
             (!topWindow ||
-                Number(appWindow.style.zIndex) >
-                Number(topWindow.style.zIndex))
+                Number(appWindow.style.zIndex) > Number(topWindow.style.zIndex))
         ) {
             topWindow = appWindow;
         }
@@ -150,17 +143,49 @@ function focusTopWindow() {
         return;
     }
 
-    document.querySelectorAll(".app-window")
-        .forEach((appWindow) => {
-            appWindow.classList.remove("active");
-        });
+    document.querySelectorAll(".app-window").forEach((appWindow) => {
+        appWindow.classList.remove("active");
+    });
 
-    document.querySelectorAll(".taskbar-app")
-        .forEach((button) => {
-            button.classList.remove("active");
-        });
+    document.querySelectorAll(".taskbar-app").forEach((button) => {
+        button.classList.remove("active");
+    });
 }
 
+function minimizeWindow(appWindow) {
+    appWindow.style.display = "none";
+    appWindow.classList.remove("active");
+
+    focusTopWindow();
+}
+
+function constrainWindow(appWindow) {
+    if (
+        appWindow.classList.contains("maximized") ||
+        appWindow.style.display === "none"
+    ) {
+        return;
+    }
+
+    const desktop = document.getElementById("desktop");
+
+    const maxX = Math.max(0, desktop.clientWidth - appWindow.offsetWidth);
+
+    const maxY = Math.max(0, desktop.clientHeight - appWindow.offsetHeight);
+
+    const x = Math.max(0, Math.min(appWindow.offsetLeft, maxX));
+
+    const y = Math.max(0, Math.min(appWindow.offsetTop, maxY));
+
+    appWindow.style.left = x + "px";
+    appWindow.style.top = y + "px";
+}
+
+window.addEventListener("resize", () => {
+    openWindows.forEach((appWindow) => {
+        constrainWindow(appWindow);
+    });
+});
 
 function makeDraggable(appWindow) {
     const titleBar = appWindow.querySelector(".title-bar");
@@ -209,75 +234,44 @@ function makeDraggable(appWindow) {
     titleBar.addEventListener("lostpointercapture", stopDragging);
 }
 
-    function createTaskbarButton(title, appWindow) {
-        const button = document.createElement("button");
+function createTaskbarButton(title, appWindow) {
+    const button = document.createElement("button");
 
-        button.className = "taskbar-app";
-        button.dataset.app = appWindow.dataset.app;
-        button.textContent = title;
+    button.className = "taskbar-app";
+    button.dataset.app = appWindow.dataset.app;
+    button.textContent = title;
 
-        button.addEventListener("click", () => {
-            if (appWindow.style.display === "none") {
-                appWindow.style.display = "flex";
-                focusWindow(appWindow);
-            } else if (
-                Number(appWindow.style.zIndex) === highestZIndex
-            ) {
-                appWindow.style.display = "none";
-                focusTopWindow();
-            } else {
-                focusWindow(appWindow);
-            }
-        });
+    button.addEventListener("click", () => {
+        if (appWindow.style.display === "none") {
+            appWindow.style.display = "flex";
+            constrainWindow(appWindow);
+            focusWindow(appWindow);
+        } else if (appWindow.classList.contains("active")) {
+            minimizeWindow(appWindow);
+        } else {
+            focusWindow(appWindow);
+        }
+    });
 
-        document.getElementById("taskbar-apps").appendChild(button);
+    document.getElementById("taskbar-apps").appendChild(button);
 
-        return button;
+    return button;
 }
 
-    function makeMaximizable(appWindow) {
-        let previousBounds = null;
+function makeMaximizable(appWindow) {
+    let previousBounds = null;
 
-        const button = appWindow.querySelector(".maximize-btn");
+    const button = appWindow.querySelector(".maximize-btn");
 
-        button.addEventListener("click", () => {
-            if (appWindow.classList.contains("maximized")) {
-                
-                Object.assign(appWindow.style, previousBounds);
-
-                appWindow.classList.remove("maximized");
-
-                button.textContent = "[ ]";
-            } else {
-                previousBounds = {
-                    left: appWindow.style.left,
-                    top: appWindow.style.top,
-                    width: appWindow.style.width,
-                    height: appWindow.style.height,
-                };
-                appWindow.classList.add("maximized");
-                    Object.assign(appWindow.style, {
-                    left: "0px",
-                    top: "0px",
-                    width: "100%",
-                    height: "100%",
-                });
-
-                button.textContent = "[×]";
-            }
-        });
-
-    // Double click the title bar to toggle maximization
-    appWindow.querySelector(".title-bar").addEventListener("dblclick", (event) => {
-        if (event.button !== 0) return;
-        if (event.target.closest("button")) return;
+    button.addEventListener("click", () => {
         if (appWindow.classList.contains("maximized")) {
-            
             Object.assign(appWindow.style, previousBounds);
 
             appWindow.classList.remove("maximized");
+            constrainWindow(appWindow);
 
             button.textContent = "[ ]";
+            button.setAttribute("aria-label", "Maximize window");
         } else {
             previousBounds = {
                 left: appWindow.style.left,
@@ -286,7 +280,7 @@ function makeDraggable(appWindow) {
                 height: appWindow.style.height,
             };
             appWindow.classList.add("maximized");
-                Object.assign(appWindow.style, {
+            Object.assign(appWindow.style, {
                 left: "0px",
                 top: "0px",
                 width: "100%",
@@ -294,29 +288,65 @@ function makeDraggable(appWindow) {
             });
 
             button.textContent = "[×]";
+            button.setAttribute("aria-label", "Restore window");
         }
     });
+
+    // Double click the title bar to toggle maximization
+    appWindow
+        .querySelector(".title-bar")
+        .addEventListener("dblclick", (event) => {
+            if (event.button !== 0) return;
+            if (event.target.closest("button")) return;
+            if (appWindow.classList.contains("maximized")) {
+                Object.assign(appWindow.style, previousBounds);
+
+                appWindow.classList.remove("maximized");
+                constrainWindow(appWindow);
+
+                button.textContent = "[ ]";
+                button.setAttribute("aria-label", "Maximize window");
+            } else {
+                previousBounds = {
+                    left: appWindow.style.left,
+                    top: appWindow.style.top,
+                    width: appWindow.style.width,
+                    height: appWindow.style.height,
+                };
+                appWindow.classList.add("maximized");
+                Object.assign(appWindow.style, {
+                    left: "0px",
+                    top: "0px",
+                    width: "100%",
+                    height: "100%",
+                });
+
+                button.textContent = "[×]";
+                button.setAttribute("aria-label", "Restore window");
+            }
+        });
 }
 
-function initializeApp(appId, container) { 
+function initializeApp(appId, container) {
     switch (appId) {
         case "notepad":
-            initNotepad(container)
+            initNotepad(container);
             break;
 
         case "calculator":
-            initCalculator(container)
+            initCalculator(container);
             break;
 
         case "paint":
-            initPaint(container)
+            initPaint(container);
             break;
 
         case "settings":
-            initSettings(container)
+            initSettings(container);
             break;
 
         default:
-            container.textContent = "This application is currently not avalible"
+            container.textContent =
+                "This application is currently not avalible";
     }
 }

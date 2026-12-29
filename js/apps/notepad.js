@@ -49,21 +49,32 @@ function initNotepad(container) {
 
     const storageKey = "webretro.notepad.content";
 
-    function updateCount () {
+    function updateCount() {
         count.textContent = `${editor.value.length} characters`;
     }
 
-    editor.value = localStorage.getItem(storageKey) ?? "";
-    updateCount()
+    try {
+        editor.value = localStorage.getItem(storageKey) ?? "";
+    } catch (error) {
+        editor.value = "";
+        console.warn("Notepad storage error:", error);
+    }
+    updateCount();
 
     function saveDocument() {
-        localStorage.setItem(storageKey, editor.value)
+        try {
+            localStorage.setItem(storageKey, editor.value);
 
-        status.textContent = "Saved";
+            status.textContent = "Saved";
+        } catch (error) {
+            status.textContent = "Unable to save document";
+
+            console.warn("Notepad storage error:", error);
+        }
     }
 
     editor.addEventListener("input", () => {
-        updateCount()
+        updateCount();
         saveDocument();
     });
 
@@ -72,7 +83,7 @@ function initNotepad(container) {
     newButton.addEventListener("click", () => {
         if (editor.value !== "") {
             const confirmed = confirm(
-                "Create a new document? This will clear the current text."
+                "Create a new document? This will clear the current text.",
             );
 
             if (!confirmed) return;
@@ -87,25 +98,35 @@ function initNotepad(container) {
     });
 
     editor.addEventListener("keydown", (event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "n") {
+        if (
+            (event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === "n"
+        ) {
             event.preventDefault();
             newButton.click();
         }
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+        if (
+            (event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === "s"
+        ) {
             event.preventDefault(); // stops the browser's Save Page dialog
             saveDocument();
         }
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a") {
+        if (
+            (event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === "a"
+        ) {
             event.preventDefault();
             editor.select();
         }
     });
 
     function downloadDocument() {
-        const filename = prompt("Choose a filename")
+        const filename = prompt("Choose a filename");
+        if (!filename) return;
 
         const blob = new Blob([editor.value], {
-            type: "text/plain;charset=utf-8"
+            type: "text/plain;charset=utf-8",
         });
 
         const url = URL.createObjectURL(blob);
@@ -121,19 +142,22 @@ function initNotepad(container) {
 
         setTimeout(() => {
             URL.revokeObjectURL(url);
-        }), 1000
+        }, 1000);
 
         status.textContent = "Document exported";
     }
 
-    downloadButton.addEventListener("click", downloadDocument)
+    downloadButton.addEventListener("click", downloadDocument);
 
     const menus = [...container.querySelectorAll(".notepad-menu")];
 
     function closeMenus() {
         menus.forEach((menu) => {
             menu.querySelector(".notepad-dropdown").hidden = true;
-            menu.querySelector(".notepad-menu-trigger").setAttribute("aria-expanded", "false");
+            menu.querySelector(".notepad-menu-trigger").setAttribute(
+                "aria-expanded",
+                "false",
+            );
         });
     }
 
@@ -162,14 +186,16 @@ function initNotepad(container) {
         container.closest(".app-window")?.querySelector(".close-btn")?.click();
     });
 
-    container.querySelector(".notepad-select-all").addEventListener("click", () => {
-        editor.select();
-        editor.focus();
-        closeMenus();
-    });
+    container
+        .querySelector(".notepad-select-all")
+        .addEventListener("click", () => {
+            editor.select();
+            editor.focus();
+            closeMenus();
+        });
 
     container.querySelector(".notepad-about").addEventListener("click", () => {
-        alert("Notepad\nA simple text editor.");
+        status.textContent = "Notepad — A simple text editor";
         closeMenus();
     });
 }

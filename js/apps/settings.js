@@ -1,11 +1,10 @@
-
 const SETTINGS_KEY = "webretro.settings";
 
 const DEFAULT_SETTINGS = {
     backgroundColor: "#008080",
     wallpaper: "none",
     accentColor: "#000080",
-    desktopIconSize: "medium"
+    desktopIconSize: "medium",
 };
 
 let systemSettings = { ...DEFAULT_SETTINGS };
@@ -13,7 +12,7 @@ let systemSettings = { ...DEFAULT_SETTINGS };
 const DESKTOP_ICON_SIZES = {
     small: "24px",
     medium: "32px",
-    large: "48px"
+    large: "48px",
 };
 
 function loadSettings() {
@@ -22,7 +21,7 @@ function loadSettings() {
 
         systemSettings = {
             ...DEFAULT_SETTINGS,
-            ...(saved ? JSON.parse(saved) : {})
+            ...(saved ? JSON.parse(saved) : {}),
         };
     } catch (error) {
         console.warn("Could not load settings:", error);
@@ -33,10 +32,7 @@ function loadSettings() {
 
 function saveSettings() {
     try {
-        localStorage.setItem(
-            SETTINGS_KEY,
-            JSON.stringify(systemSettings)
-        );
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(systemSettings));
 
         return true;
     } catch (error) {
@@ -67,16 +63,14 @@ const WALLPAPERS = {
             #ffffff20 0% 25%,
             transparent 0% 50%
         )
-    `
+    `,
 };
 
 function applySettings() {
     const desktop = document.getElementById("desktop");
-    const desktopIconSize =
-        DESKTOP_ICON_SIZES[systemSettings.desktopIconSize];
+    const desktopIconSize = DESKTOP_ICON_SIZES[systemSettings.desktopIconSize];
 
-    desktop.style.backgroundColor =
-        systemSettings.backgroundColor;
+    desktop.style.backgroundColor = systemSettings.backgroundColor;
 
     desktop.style.backgroundImage =
         WALLPAPERS[systemSettings.wallpaper] ?? "none";
@@ -96,14 +90,14 @@ function applySettings() {
 
     document.documentElement.style.setProperty(
         "--accent-color",
-        systemSettings.accentColor
+        systemSettings.accentColor,
     );
 
     document.documentElement.style.setProperty(
         "--desktop-icon-size",
         typeof desktopIconSize === "string"
             ? desktopIconSize
-            : DESKTOP_ICON_SIZES.medium
+            : DESKTOP_ICON_SIZES.medium,
     );
 }
 
@@ -172,35 +166,22 @@ function initSettings(container) {
         <div class="settings-status">Ready</div>
     `;
 
-    const wallpaper = container.querySelector(
-        ".settings-wallpaper"
-    );
+    const wallpaper = container.querySelector(".settings-wallpaper");
 
-    const background = container.querySelector(
-        ".settings-background"
-    );
+    const background = container.querySelector(".settings-background");
 
-    const accent = container.querySelector(
-        ".settings-accent"
-    );
+    const accent = container.querySelector(".settings-accent");
 
-    const iconSize = container.querySelector(
-        ".settings-icon-size"
-    );
+    const iconSize = container.querySelector(".settings-icon-size");
 
-    const preview = container.querySelector(
-        ".settings-preview"
-    );
+    const preview = container.querySelector(".settings-preview");
 
-    const status = container.querySelector(
-        ".settings-status"
-    );
+    const status = container.querySelector(".settings-status");
 
     function updatePreview() {
         preview.style.backgroundColor = background.value;
 
-        preview.style.backgroundImage =
-            WALLPAPERS[wallpaper.value] ?? "none";
+        preview.style.backgroundImage = WALLPAPERS[wallpaper.value] ?? "none";
 
         if (wallpaper.value === "grid") {
             preview.style.backgroundSize = "12px 12px";
@@ -210,8 +191,8 @@ function initSettings(container) {
             preview.style.backgroundSize = "cover";
         }
 
-        preview.querySelector(".preview-title")
-            .style.backgroundColor = accent.value;
+        preview.querySelector(".preview-title").style.backgroundColor =
+            accent.value;
     }
 
     function populateForm(settings) {
@@ -223,12 +204,11 @@ function initSettings(container) {
         updatePreview();
     }
 
-        wallpaper.addEventListener("change", updatePreview);
-        background.addEventListener("input", updatePreview);
-        accent.addEventListener("input", updatePreview);
+    wallpaper.addEventListener("change", updatePreview);
+    background.addEventListener("input", updatePreview);
+    accent.addEventListener("input", updatePreview);
 
-        populateForm(systemSettings);
-
+    populateForm(systemSettings);
 
     function applyChanges() {
         systemSettings = {
@@ -236,7 +216,7 @@ function initSettings(container) {
             wallpaper: wallpaper.value,
             backgroundColor: background.value,
             accentColor: accent.value,
-            desktopIconSize: iconSize.value
+            desktopIconSize: iconSize.value,
         };
 
         applySettings();
@@ -248,41 +228,41 @@ function initSettings(container) {
             : "Applied, but could not save settings";
     }
 
-    container.querySelector('[data-action="apply"]')
+    container
+        .querySelector('[data-action="apply"]')
         .addEventListener("click", applyChanges);
 
-    container.querySelector('[data-action="cancel"]')
-    .addEventListener("click", () => {
-        populateForm(systemSettings);
+    container
+        .querySelector('[data-action="cancel"]')
+        .addEventListener("click", () => {
+            populateForm(systemSettings);
 
-        status.textContent = "Changes discarded";
-    });
+            status.textContent = "Changes discarded";
+        });
 
-    
-    container.querySelector('[data-action="reset"]')
+    container
+        .querySelector('[data-action="reset"]')
         .addEventListener("click", () => {
             populateForm(DEFAULT_SETTINGS);
 
-            status.textContent =
-                "Defaults selected. Click Apply.";
+            status.textContent = "Defaults selected. Click Apply.";
         });
 
-        container.querySelector('[data-action="factory-reset"]')
-        
-    .addEventListener("click", () => {
-        const confirmed = confirm(
-            "Reset WebRetro? All saved settings " +
-            "and Notepad text will be deleted."
-        );
+    container
+        .querySelector('[data-action="factory-reset"]')
 
-        if (!confirmed) return;
+        .addEventListener("click", () => {
+            const confirmed = confirm(
+                "Reset WebRetro? All saved settings " +
+                    "and Notepad text will be deleted.",
+            );
 
-        localStorage.removeItem(SETTINGS_KEY);
+            if (!confirmed) return;
 
-        localStorage.removeItem(
-            "webretro.notepad.content"
-        );
+            localStorage.removeItem(SETTINGS_KEY);
 
-        window.location.reload();
-    });
+            localStorage.removeItem("webretro.notepad.content");
+
+            window.location.reload();
+        });
 }
