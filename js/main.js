@@ -1,5 +1,9 @@
 const desktopIcons = document.querySelectorAll('.desktop-icon');
 const desktop = document.getElementById('desktop');
+const startButton = document.getElementById('start-button');
+const startMenu = document.getElementById('start-menu');
+const startMenuItems = document.querySelectorAll(".start-menu-item[data-app]");
+const shutdownButton = document.getElementById('shutdown-button');
 
 desktop.addEventListener('click', (event) => {
     if (!event.target.closest('.desktop-icon')) {
@@ -21,6 +25,63 @@ desktopIcons.forEach(icon => {
         createWindow(icon.dataset.app, icon.querySelector('.icon-label').textContent);
         console.log(`Opening ${icon.dataset.app}...`);
     });
+});
+
+function openStartMenu() {
+    startMenu.hidden = false
+    startButton.classList.add('pressed');
+    startButton.setAttribute('aria-expanded', 'true');
+}
+
+function closeStartMenu() {
+    startMenu.hidden = true
+    startButton.classList.remove('pressed');
+    startButton.setAttribute('aria-expanded', 'false)');
+}
+
+startButton.addEventListener('click', () => {
+    if (startMenu.hidden) {
+        openStartMenu();
+    } else {
+        closeStartMenu();
+    }
+});
+
+startMenuItems.forEach((item) => {
+    item.addEventListener("click", () => {
+
+        const appId = item.dataset.app;
+        const title = item.dataset.title;
+
+        createWindow(appId, title);
+
+        closeStartMenu();
+    });
+});
+
+document.addEventListener('click', (event) => {
+    const clickedInsideMenu = startMenu.contains(event.target);
+    const clickedStartButton = startButton.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedStartButton) {
+        closeStartMenu();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeStartMenu();
+    }
+});
+
+shutdownButton.addEventListener('click', () => { 
+    closeStartMenu();
+
+    const confirmed = confirm("Are you sure you want to restart the system?");
+
+    if (confirmed) {
+        window.location.reload();
+    }
 });
 
 function updateClock() {

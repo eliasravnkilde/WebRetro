@@ -36,8 +36,44 @@
 
     </main>
 
+    <nav id="start-menu" hidden>
+
+        <div class="start-sidebar">
+            WebRetro 1.0
+        </div>
+
+        <div class="start-menu-items">
+            
+            <button class="start-menu-item" data-app="notepad" data-title="Notepad">
+                <span class="icon-image">📝</span>
+                <span class="icon-label">Notepad</span>
+            </button>
+
+            <button class="start-menu-item" data-app="calculator" data-title="Calculator">
+                <span class="icon-image">🔢</span>
+                <span class="icon-label">Calculator</span>
+            </button>
+
+            <button class="start-menu-item" data-app="paint" data-title="Paint">
+                <span class="icon-image">🎨</span>
+                <span class="icon-label">Paint</span>
+            </button>
+
+            <button class="start-menu-item" data-app="settings" data-title="Settings">
+                <span class="icon-image">⚙️</span>
+                <span class="icon-label">Settings</span>
+            </button>
+
+            <hr>
+
+            <button class="start-menu-item" id="shutdown-button">
+                <span class="icon-image">⏻</span>
+                <span class="icon-label">Shut down</span>
+            </button>
+        </div>
+    </nav>
     <footer id="taskbar">
-        <button id="start-button">Start</button>
+        <button id="start-button" aria-expanded="false" aria-controls="start-menu">Start</button>
 
         <div id="taskbar-apps"></div>
 

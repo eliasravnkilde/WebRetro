@@ -177,7 +177,8 @@ function makeMaximizable(appWindow) {
         }
     });
 
-    titleBar.addEventListener("dblclick", (event) => {
+    // Double click the title bar to toggle maximization
+    appWindow.querySelector(".title-bar").addEventListener("dblclick", (event) => {
         if (event.button !== 0) return;
         if (event.target.closest("button")) return;
         if (appWindow.classList.contains("maximized")) {
