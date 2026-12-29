@@ -218,6 +218,10 @@ function initializeApp(appId, container) {
             initNotepad(container)
             break;
 
+        case "calculator":
+            initCalculator(container)
+            break;
+
         default:
             container.textContent = "This application is currently not avalible"
     }
