@@ -18,6 +18,7 @@ desktopIcons.forEach(icon => {
     });
 
     icon.addEventListener("dblclick", () => {
+        createWindow(icon.dataset.app, icon.querySelector('.icon-label').textContent);
         console.log(`Opening ${icon.dataset.app}...`);
     });
 });

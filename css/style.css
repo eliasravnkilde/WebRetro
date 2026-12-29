@@ -16,11 +16,10 @@ body {
     padding: 16px;
     color: white;
     display: flex;
-    allign-items: center;
     padding: 4px;
     display: flex;
     flex-direction: column;
-    allign-items: flex-start;
+    align-items: flex-start;
     gap: 12px;
     position: relative;
     overflow: hidden;
@@ -36,7 +35,7 @@ body {
 
     display: flex;
     flex-direction: column;
-    allign-items: center;
+    align-items: center;
     gap: 4px;
 }
 
@@ -64,9 +63,11 @@ body {
 }
 
 #taskbar-apps {
+    background-color: #c0c0c0;
     flex: 1;
     display: flex;
     gap: 4px;
+    
 }
 
 #clock {
@@ -87,4 +88,91 @@ body {
     background-color: #c0c0c0;
     padding: 4px 12px;
     font-weight: bold;
+}
+
+.app-window {
+    position: absolute;
+    top: 50px;
+    left: 120px;
+
+    width: 400px;
+    height: 280px;
+
+    background-color: #c0c0c0;
+
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    padding: 2px;
+
+    resize: both;
+    overflow: hidden;
+
+    min-width: 200px;
+    min-height: 120px;
+
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.app-window.maximized {
+    inset: 0;
+    min-width: 0;
+    min-height: 0;
+    resize: none;
+}
+
+.title-bar {
+    background-color: #c0c0c0;
+    color: black;
+    padding: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+.app-window.active .title-bar {
+    background-color: #000080;
+    color: white;
+}
+
+.window-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.window-controls button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background-color: #c0c0c0;
+
+    border: 2px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.window-controls button:active {
+    border-color: #404040 #ffffff #ffffff #404040;
+}
+
+.window-content {
+    flex: 1;
+    min-height: 0;
+    padding: 8px;
+    background-color: white;
+    color: black;
+    margin-top: 4px;
+    overflow: auto;
 }
