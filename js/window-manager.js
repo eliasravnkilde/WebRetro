@@ -59,6 +59,10 @@ function createWindow(appId, title) {
     makeMaximizable(appWindow);
     openWindows.set(appId, appWindow);
 
+    const content = appWindow.querySelector(".window-content")
+
+    initializeApp(appId, content)
+
     return appWindow;
 }
 
@@ -122,60 +126,60 @@ function makeDraggable(appWindow) {
 }
 
     function createTaskbarButton(title, appWindow) {
-    const button = document.createElement("button");
+        const button = document.createElement("button");
 
-    button.className = "taskbar-app";
-    button.textContent = title;
+        button.className = "taskbar-app";
+        button.textContent = title;
 
-    button.addEventListener("click", () => {
-        if (appWindow.style.display === "none") {
-            appWindow.style.display = "flex";
-            focusWindow(appWindow);
-        } else if (
-            Number(appWindow.style.zIndex) === highestZIndex
-        ) {
-            appWindow.style.display = "none";
-        } else {
-            focusWindow(appWindow);
-        }
-    });
+        button.addEventListener("click", () => {
+            if (appWindow.style.display === "none") {
+                appWindow.style.display = "flex";
+                focusWindow(appWindow);
+            } else if (
+                Number(appWindow.style.zIndex) === highestZIndex
+            ) {
+                appWindow.style.display = "none";
+            } else {
+                focusWindow(appWindow);
+            }
+        });
 
-    document.getElementById("taskbar-apps").appendChild(button);
+        document.getElementById("taskbar-apps").appendChild(button);
 
-    return button;
+        return button;
 }
 
-function makeMaximizable(appWindow) {
-    let previousBounds = null;
+    function makeMaximizable(appWindow) {
+        let previousBounds = null;
 
-    const button = appWindow.querySelector(".maximize-btn");
+        const button = appWindow.querySelector(".maximize-btn");
 
-    button.addEventListener("click", () => {
-        if (appWindow.classList.contains("maximized")) {
-            
-            Object.assign(appWindow.style, previousBounds);
+        button.addEventListener("click", () => {
+            if (appWindow.classList.contains("maximized")) {
+                
+                Object.assign(appWindow.style, previousBounds);
 
-            appWindow.classList.remove("maximized");
+                appWindow.classList.remove("maximized");
 
-            button.textContent = "[ ]";
-        } else {
-            previousBounds = {
-                left: appWindow.style.left,
-                top: appWindow.style.top,
-                width: appWindow.style.width,
-                height: appWindow.style.height,
-            };
-            appWindow.classList.add("maximized");
-                Object.assign(appWindow.style, {
-                left: "0px",
-                top: "0px",
-                width: "100%",
-                height: "100%",
-            });
+                button.textContent = "[ ]";
+            } else {
+                previousBounds = {
+                    left: appWindow.style.left,
+                    top: appWindow.style.top,
+                    width: appWindow.style.width,
+                    height: appWindow.style.height,
+                };
+                appWindow.classList.add("maximized");
+                    Object.assign(appWindow.style, {
+                    left: "0px",
+                    top: "0px",
+                    width: "100%",
+                    height: "100%",
+                });
 
-            button.textContent = "[×]";
-        }
-    });
+                button.textContent = "[×]";
+            }
+        });
 
     // Double click the title bar to toggle maximization
     appWindow.querySelector(".title-bar").addEventListener("dblclick", (event) => {
@@ -206,4 +210,15 @@ function makeMaximizable(appWindow) {
             button.textContent = "[×]";
         }
     });
+}
+
+function initializeApp(appId, container) { 
+    switch (appId) {
+        case "notepad":
+            initNotepad(container)
+            break;
+
+        default:
+            container.textContent = "This application is currently not avalible"
+    }
 }

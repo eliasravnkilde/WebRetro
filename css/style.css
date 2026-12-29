@@ -252,3 +252,106 @@ body {
     border-bottom: 1px solid white;
     margin: 4px;
 }
+
+.notepad-app {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background-color: #c0c0c0;
+    overflow: hidden;
+}
+
+.notepad-menu-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+.notepad-menu {
+    position: relative;
+}
+
+.notepad-menu-trigger {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.notepad-menu-trigger:hover,
+.notepad-menu-trigger[aria-expanded="true"] {
+    background-color: #000080;
+    color: white;
+}
+
+.notepad-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 150px;
+    padding: 2px;
+    background: #c0c0c0;
+    border: 1px solid;
+    border-color: #ffffff #404040 #404040 #ffffff;
+    box-shadow: 1px 1px 0 #000;
+}
+
+.notepad-dropdown[hidden] {
+    display: none;
+}
+
+.notepad-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 26px;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: black;
+    text-align: left;
+    cursor: pointer;
+}
+
+.notepad-menu-item:hover,
+.notepad-menu-item:focus-visible {
+    background: #000080;
+    color: white;
+}
+
+.notepad-dropdown hr {
+    border: 0;
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid white;
+    margin: 6px 2px;
+}
+
+.notepad-editor {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+
+    padding: 6px;
+    resize: none;
+
+    border: 2px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+
+    background-color: white;
+    color: black;
+
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+.notepad-statusbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px;
+    font-size: 11px;
+}
