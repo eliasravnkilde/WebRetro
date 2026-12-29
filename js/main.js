@@ -77,14 +77,11 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-shutdownButton.addEventListener('click', () => { 
+shutdownButton.addEventListener("click", () => {
     closeStartMenu();
 
-    const confirmed = confirm("Are you sure you want to restart the system?");
-
-    if (confirmed) {
-        window.location.reload();
-    }
+    document.getElementById("shutdown-dialog")
+        .showModal();
 });
 
 function updateClock() {
@@ -109,3 +106,6 @@ function updateClock() {
 updateClock();
 
 setInterval(updateClock, 1000);
+
+initializePowerControls();
+bootSystem();

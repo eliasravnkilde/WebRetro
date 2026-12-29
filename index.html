@@ -12,9 +12,50 @@
     <script src="js/apps/paint.js" defer></script>
     <script src="js/apps/settings.js" defer></script>
     <script src="js/window-manager.js" defer></script>
+    <script src="js/system.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <div id="boot-screen">
+
+        <div id="bios-screen">
+            <h2>WebRetro BIOS v1.0</h2>
+
+            <p>Copyright (C) WebRetro Systems</p>
+
+            <pre id="bios-messages"></pre>
+        </div>
+
+        <div id="startup-screen" hidden>
+            <div class="boot-logo">
+                <svg class="boot-mark" viewBox="0 0 90 90" aria-hidden="true">
+                    <path d="M8 14 38 7v31L8 45z" fill="#36d8ed"/>
+                    <path d="m49 8 33 7v31l-33-8z" fill="#ff5c87"/>
+                    <path d="m8 55 30-8v33L8 73z" fill="#ffc857"/>
+                    <path d="m49 48 33 8v17l-33 8z" fill="#78e6a2"/>
+                </svg>
+                <span class="boot-wordmark">
+                    Web<span class="boot-wordmark-accent">Retro</span>
+                </span>
+            </div>
+
+            <p>Starting your system...</p>
+
+            <div class="boot-progress">
+                <div class="boot-progress-fill"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="power-off-screen" hidden>
+        <h2>
+            It is now safe to turn off your computer.
+        </h2>
+
+        <button id="power-on-button">Power On</button>
+    </div>
+
     
     <main id="desktop">
 
@@ -78,6 +119,7 @@
             </button>
         </div>
     </nav>
+    
     <footer id="taskbar">
         <button id="start-button" aria-expanded="false" aria-controls="start-menu">Start</button>
 
@@ -85,6 +127,40 @@
 
         <div id="clock" title="Current time"></div>
     </footer>
+
+
+    <dialog id="shutdown-dialog">
+        <div class="shutdown-title">
+            Shut Down WebRetro
+        </div>
+
+        <div class="shutdown-content">
+            <p>
+                What do you want the computer to do?
+            </p>
+
+            <label>
+                <input type="radio"
+                    name="power-action"
+                    value="shutdown"
+                    checked>
+                Shut down
+            </label>
+
+            <label>
+                <input type="radio"
+                    name="power-action"
+                    value="restart">
+                Restart
+            </label>
+        </div>
+
+        <div class="shutdown-actions">
+            <button id="shutdown-confirm">OK</button>
+            <button id="shutdown-cancel">Cancel</button>
+        </div>
+    </dialog>
+
 </body>
 
 </html>

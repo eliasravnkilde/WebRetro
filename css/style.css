@@ -616,3 +616,177 @@ button[data-key="*"] {
     font-size: 11px;
     margin-top: 8px;
 }
+
+#boot-screen,
+#power-off-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+
+    background-color: black;
+    color: white;
+}
+
+#boot-screen[hidden],
+#bios-screen[hidden],
+#startup-screen[hidden],
+#power-off-screen[hidden] {
+    display: none;
+}
+
+#bios-screen {
+    padding: 24px;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+}
+
+#bios-screen h2 {
+    font-size: 20px;
+}
+
+#bios-messages {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+#startup-screen {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        150deg,
+        #00143d,
+        #2464a2,
+        #001a3a
+    );
+}
+
+.boot-logo {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 20px);
+}
+
+.boot-mark {
+    width: clamp(52px, 9vw, 82px);
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px #0006);
+}
+
+.boot-wordmark {
+    font-size: clamp(32px, 8vw, 64px);
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.boot-wordmark-accent {
+    color: #73e3f3;
+    font-weight: 400;
+}
+
+.boot-progress {
+    width: 220px;
+    height: 18px;
+    padding: 3px;
+    margin-top: 20px;
+
+    border: 2px solid #808080;
+    overflow: hidden;
+}
+
+.boot-progress-fill {
+    height: 100%;
+    width: 35%;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #4488e0 0px 12px,
+        transparent 12px 15px
+    );
+
+    animation: boot-loading 1.2s linear infinite;
+}
+
+@keyframes boot-loading {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(300%);
+    }
+}
+
+#power-off-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+    padding: 20px;
+
+    color: #ed9d39;
+    text-align: center;
+    font-family: "Courier New", monospace;
+}
+
+#shutdown-dialog {
+    width: 340px;
+    max-width: 90vw;
+
+    background-color: #c0c0c0;
+    color: black;
+
+    border: 2px solid;
+    border-color: white #404040 #404040 white;
+
+    padding: 3px;
+}
+
+#shutdown-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.shutdown-title {
+    background-color: var(--accent-color, #000080);
+    color: white;
+
+    padding: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.shutdown-content {
+    padding: 12px;
+}
+
+.shutdown-content label {
+    display: block;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.shutdown-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 8px;
+}
+
+.shutdown-actions button,
+#power-on-button {
+    background-color: #c0c0c0;
+    color: black;
+
+    border: 2px solid;
+    border-color: white #404040 #404040 white;
+
+    padding: 5px 16px;
+    cursor: pointer;
+}
