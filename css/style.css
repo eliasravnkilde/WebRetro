@@ -2,6 +2,11 @@
     box-sizing: border-box;
 }
 
+:root {
+    --accent-color: #000080;
+    --desktop-icon-size: 32px;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -25,6 +30,17 @@ body {
     overflow: hidden;
 }
 
+.desktop-icons {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+}
+
 .desktop-icon {
     width: 80px;
     padding: 6px;
@@ -37,10 +53,15 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 4px;
+    flex-shrink: 0;
 }
 
 .icon-image {
     font-size: 32px;
+}
+
+.desktop-icon .icon-image {
+    font-size: var(--desktop-icon-size);
 }
 
 .icon-label {
@@ -147,7 +168,7 @@ body {
 }
 
 .app-window.active .title-bar {
-    background-color: #000080;
+    background-color: var(--accent-color);
     color: white;
 }
 
@@ -491,4 +512,107 @@ button[data-key="*"] {
     font-size: 11px;
     padding: 3px;
     border: 1px solid #808080;
+}
+
+.settings-app {
+    background-color: #c0c0c0;
+    color: black;
+    padding: 10px;
+    overflow: auto;
+}
+
+.settings-app h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.settings-app fieldset {
+    border: 2px groove #ffffff;
+    padding: 10px;
+    margin: 10px 0;
+    min-width: 0;
+}
+
+.settings-app label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 12px;
+}
+
+.settings-app select {
+    background-color: white;
+    color: black;
+    border: 2px inset #c0c0c0;
+    padding: 4px;
+}
+
+.settings-preview {
+    position: relative;
+    height: 130px;
+    max-width: 240px;
+    margin: 0 auto;
+    background-color: #008080;
+    border: 5px inset #c0c0c0;
+    overflow: hidden;
+}
+
+.preview-window {
+    position: absolute;
+    top: 20px;
+    left: 25%;
+    width: 60%;
+    height: 65px;
+    background-color: #c0c0c0;
+    border: 2px outset #c0c0c0;
+    padding: 2px;
+}
+
+.preview-title {
+    background-color: #000080;
+    color: white;
+    font-size: 10px;
+    padding: 3px;
+}
+
+.preview-content {
+    background-color: white;
+    height: 36px;
+    margin-top: 3px;
+}
+
+.preview-taskbar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #c0c0c0;
+    border-top: 1px solid white;
+    font-size: 10px;
+    padding: 3px;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.settings-actions button {
+    background-color: #c0c0c0;
+    border: 2px solid;
+    border-color: white #404040 #404040 white;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+.settings-actions button:active {
+    border-color: #404040 white white #404040;
+}
+
+.settings-status {
+    font-size: 11px;
+    margin-top: 8px;
 }

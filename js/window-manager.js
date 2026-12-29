@@ -226,6 +226,10 @@ function initializeApp(appId, container) {
             initPaint(container)
             break;
 
+        case "settings":
+            initSettings(container)
+            break;
+
         default:
             container.textContent = "This application is currently not avalible"
     }

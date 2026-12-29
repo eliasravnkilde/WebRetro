@@ -5,6 +5,9 @@ const startMenu = document.getElementById('start-menu');
 const startMenuItems = document.querySelectorAll(".start-menu-item[data-app]");
 const shutdownButton = document.getElementById('shutdown-button');
 
+loadSettings();
+applySettings();
+
 desktop.addEventListener('click', (event) => {
     if (!event.target.closest('.desktop-icon')) {
         desktopIcons.forEach(icon => {
