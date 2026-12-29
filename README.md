@@ -10,7 +10,7 @@
 
 <p align="center">
   <strong><a href="https://eliasravnkilde.github.io/WebRetro/">Open WebRetro on GitHub Pages ↗</a></strong><br>
-  <sub>Pending publication · <a href="#run-locally">Run locally</a> in the meantime</sub>
+  <sub><a href="#run-locally">Run locally</a></sub>
 </p>
 
 <p align="center">
