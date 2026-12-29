@@ -7,16 +7,40 @@
     <title>Web Retro</title>
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js"></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
     
     <main id="desktop">
-        <h1>Welcome to Web Retro</h1>
+
+        <button class="desktop-icon" data-app="notepad">
+            <span class="icon-image">📝</span>
+            <span class="icon-label">Notepad</span>
+        </button>
+
+        <button class="desktop-icon" data-app="calculator">
+            <span class="icon-image">�</span>
+            <span class="icon-label">Calculator</span>
+        </button>
+
+        <button class="desktop-icon" data-app="paint">
+            <span class="icon-image">🎨</span>
+            <span class="icon-label">Paint</span>
+        </button>
+
+        <button class="desktop-icon" data-app="settings">
+            <span class="icon-image">⚙️</span>
+            <span class="icon-label">Settings</span>
+        </button>
+
     </main>
 
-    <footer id="footer">
+    <footer id="taskbar">
         <button id="start-button">Start</button>
+
+        <div id="taskbar-apps"></div>
+
+        <div id="clock" title="Current time"></div>
     </footer>
 </body>
 
