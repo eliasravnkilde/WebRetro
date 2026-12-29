@@ -411,3 +411,84 @@ button[data-key="="],
 button[data-key="*"] {
     color: red;
 }
+
+.paint-app {
+    display: flex;
+    flex-direction: column;
+    background-color: #c0c0c0;
+    padding: 4px;
+    gap: 5px;
+}
+
+.paint-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.paint-workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    gap: 5px;
+}
+
+.paint-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 65px;
+    flex-shrink: 0;
+}
+
+.paint-canvas-wrapper {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    background-color: #808080;
+    padding: 4px;
+
+    border: 2px solid;
+    border-color: #404040 white white #404040;
+}
+
+.paint-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: white;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.paint-app button {
+    background-color: #c0c0c0;
+    border: 2px solid;
+    border-color: white #404040 #404040 white;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.paint-app button:active,
+.paint-app button.selected {
+    border-color: #404040 white white #404040;
+}
+
+.paint-palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.paint-palette .paint-color {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #404040;
+}
+
+.paint-status {
+    font-size: 11px;
+    padding: 3px;
+    border: 1px solid #808080;
+}

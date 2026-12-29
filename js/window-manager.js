@@ -222,6 +222,10 @@ function initializeApp(appId, container) {
             initCalculator(container)
             break;
 
+        case "paint":
+            initPaint(container)
+            break;
+
         default:
             container.textContent = "This application is currently not avalible"
     }
